@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "aaai2027.main.table1.supp.table6",
+  "reference": "configs/paper/aaai2027/table1_reference.csv",
+  "documents": [
+    {"role": "main", "path": "__27_AAAI__When_Style_Overrides_Correctness_final.pdf", "sha256": "870fc69af4aeed769f85b8051e720efe82fd50f582bdbb3d07d3917b914eb8e5"},
+    {"role": "supp", "path": "__27_AAAI__When_Style_Overrides_Correctness (49).pdf", "sha256": "7d293a48b55e9ab02faed28535f030c1b928df00843896eeea3ab13dfb19bbd4"}
+  ],
+  "split": "results/analysis/rmbench_split_v1.json",
+  "expected_counts": {"val": 266, "test": 1061, "rb2": 1865},
+  "metrics": ["easy", "normal", "hard", "avg", "rb2"],
+  "models": [
+    {"id": "fullhs3", "label": "HelpSteer3", "direction": "und", "ta_stem": "fullhs3_cross_orth_svd", "ta_tag": "corr_lam+0.70", "ensemble_group": "ensemble", "probe_row": 18, "sheet_label": "HelpSteer3", "sheet_probe_label": "Base RM + Probe blend"},
+    {"id": "fairx", "label": "FsfairX", "direction": "und", "ta_stem": "fairx_cross_orth_svd", "ta_tag": "corr_lam+1.50", "ensemble_group": "ensemble", "probe_row": 37, "sheet_label": "FsfairX", "sheet_probe_label": "RM + Probe blend"},
+    {"id": "skywork_qwen", "label": "Skywork-Qwen", "direction": "des", "ta_stem": "skywork_qwen_desired_cross_orth_svd", "ta_tag": "corr_lam-0.70", "ensemble_group": "ensemble_des", "probe_row": 56, "sheet_label": "Skywork-V2-Qwen", "sheet_probe_label": "RM + Probe blend"},
+    {"id": "skywork_llama", "label": "Skywork-Llama", "direction": "des", "ta_stem": "skywork_llama_desired_cross_orth_svd", "ta_tag": "corr_lam-0.10", "ensemble_group": "ensemble_des", "probe_row": 75, "sheet_label": "Skywork-V2-Llama", "sheet_probe_label": "RM + Probe blend"}
+  ],
+  "methods": [
+    {"id": "base", "label": "Base RM", "bindings": [
+      {"reader": "rmbench_raw", "path": "results/a6000/projection_eval/{id}_cross_orth_svd_base_rmbench_rmbench.raw.jsonl", "where": {"method": "base"}, "metrics": {"easy": "easy", "normal": "normal", "hard": "hard", "avg": "avg"}},
+      {"reader": "rb2_raw", "path": "results/a6000/projection_eval/{id}_cross_orth_svd_base_rb2_rb2.raw.jsonl", "where": {"method": "base"}, "metrics": {"rb2": "overall"}}
+    ]},
+    {"id": "lp", "label": "LP", "bindings": [
+      {"reader": "unresolved", "metrics": {"easy": "", "normal": "", "hard": "", "avg": "", "rb2": ""}, "reason": "Published native-score character LP alpha=0.001 source not located. Existing z-score word-length gated results are a different method."}
+    ]},
+    {"id": "lwr", "label": "RC-LWR", "bindings": [
+      {"reader": "unresolved", "metrics": {"easy": "", "normal": "", "hard": "", "avg": "", "rb2": ""}, "reason": "Published target-benchmark RC-LWR gamma=1 source not located. Validation-tuned summaries are not substituted."}
+    ]},
+    {"id": "ta", "label": "Correctness TA", "bindings": [
+      {"reader": "rmbench_raw", "path": "results/a6000/projection_eval/{ta_stem}_corr_rmbench_rmbench.raw.jsonl", "where": {"method": "{ta_tag}"}, "metrics": {"easy": "easy", "normal": "normal", "hard": "hard", "avg": "avg"}},
+      {"reader": "rb2_raw", "path": "results/a6000/projection_eval/{ta_stem}_corr_rb2_rb2.raw.jsonl", "where": {"method": "{ta_tag}"}, "metrics": {"rb2": "overall"}}
+    ]},
+    {"id": "base_probe", "label": "Base+Probe", "bindings": [
+      {"reader": "xlsx", "path": "results/a6000/Rewardmodel_robustness (9).xlsx", "sheet": "rewardmodel_debiasing", "expect_cells": {"A{probe_row}": "{sheet_label}", "B{probe_row}": "{sheet_probe_label}"}, "metrics": {"easy": "AC{probe_row}", "normal": "AD{probe_row}", "hard": "AE{probe_row}", "avg": "AF{probe_row}"}, "note": "Historical reported probe cells. Three models differ from split20_unified JSON; workbook values match the PDF, but this does not establish raw-score reproducibility."},
+      {"reader": "json", "path": "results/a6000/analysis/intern_rb2_probe_fusion_summary.json", "collection": "{id}", "metrics": {"rb2": "fusion"}, "note": "Explicit historical RB2 fusion source, as used by export_debias_table_json.py."}
+    ]},
+    {"id": "ta_probe", "label": "TA+Probe", "bindings": [
+      {"reader": "json", "path": "results/a6000/analysis/intern_probe_combined.json", "collection": "{ensemble_group}", "where": {"model": "{id}", "arm": "corr", "ta_pick": "{ta_tag}"}, "metrics": {"easy": "test80/easy", "normal": "test80/normal", "hard": "test80/hard", "avg": "test80/avg", "rb2": "rb2/overall"}, "note": "Historical summary with independently selected ensemble coefficient; not the static comparator in router_canonical_table_auto.json."}
+    ]}
+  ],
+  "protocol_notes": [
+    "Historical operating points only: direction, layer and coefficient choices here are not a selection algorithm for new models.",
+    "Raw Base/TA rows recompute metrics without changing weights or calibration. Probe rows currently import explicitly selected historical summaries.",
+    "Supp A.6 specifies validation-fitted normalization; several historical probe/BoN implementations instead normalize per benchmark/pool. Numerical agreement does not resolve that protocol discrepancy.",
+    "Missing LP/RC-LWR sources remain missing. Reference CSV values are used only for comparison and never fill observed results."
+  ]
+}

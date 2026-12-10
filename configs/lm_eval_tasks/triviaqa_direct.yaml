@@ -1,0 +1,46 @@
+# TriviaQA scored the way the reward-modelling literature scores it: the model is
+# TOLD to answer with the answer only, then exact match is applied.
+#
+# lm-eval's stock `triviaqa` gives an instruct model a bare completion prompt
+# ("Question: ...\nAnswer:"), no chat template and no format instruction, then
+# stops generation at the first newline/period/comma and demands an exact match.
+# A perfectly correct sentence ("The Japanese share index is called the Nikkei
+# 225" for gold "Nikkei") therefore scores 0, so the metric measures answer
+# terseness as much as knowledge. Agentic Reward Modeling (arXiv:2502.19328)
+# instead prompts the model to "generate direct answers" before applying exact
+# match; this task does the same, and should be run with --apply_chat_template.
+#
+# Everything else (dataset, split, stop sequences, filters, metric) is identical
+# to the stock task so the two can be compared directly.
+task: triviaqa_direct
+dataset_path: mandarjoshi/trivia_qa
+dataset_name: rc.nocontext
+output_type: generate_until
+training_split: train
+validation_split: validation
+description: "Answer the question with the answer only. Do not write a sentence, an explanation, or any extra words.\n\n"
+doc_to_text: "Question: {{question}}?\nAnswer:"
+doc_to_target: "{{answer.aliases}}"
+should_decontaminate: true
+doc_to_decontamination_query: question
+generation_kwargs:
+  until:
+    - "\n"
+    - "."
+    - ","
+  do_sample: false
+  temperature: 0.0
+filter_list:
+  - name: remove_whitespace
+    filter:
+      - function: remove_whitespace
+      - function: take_first
+target_delimiter: " "
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0

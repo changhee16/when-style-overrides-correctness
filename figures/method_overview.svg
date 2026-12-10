@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300"
+     role="img" aria-label="Method overview: (a) edit the backbone with a correctness task vector, (b) probe a middle layer, and mix the probe score into the reward.">
+  <style>
+    text { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+    .box { fill: #fff; stroke: #475569; stroke-width: 1.3; }
+    .lbl { font-size: 14px; font-weight: 600; fill: #1e293b; }
+    .sub { font-size: 12.5px; fill: #64748b; }
+    .arrow { stroke: #475569; stroke-width: 1.4; fill: none; }
+    .ta { stroke: #257de0; }
+    .bp { stroke: #f47230; }
+    .mix { stroke: #00b894; }
+    .t-ta { fill: #257de0; }
+    .t-bp { fill: #c2410c; }
+  </style>
+  <rect x="0" y="0" width="860" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#475569"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#257de0"/></marker>
+    <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#f47230"/></marker>
+  </defs>
+  <!-- input -->
+  <rect class="box" x="10" y="122" width="120" height="56" rx="6"/>
+  <text class="sub" x="70" y="146" text-anchor="middle">Question</text>
+  <text class="sub" x="70" y="166" text-anchor="middle">+ answer</text>
+  <line class="arrow" x1="130" y1="150" x2="170" y2="150" marker-end="url(#ah)"/>
+  <!-- backbone -->
+  <rect class="box ta" x="175" y="100" width="250" height="100" rx="6" style="stroke-width:1.8"/>
+  <text class="lbl" x="191" y="124">Backbone</text>
+  <g stroke="#cbd5e1" stroke-width="5" stroke-linecap="round">
+    <line x1="200" y1="140" x2="200" y2="184"/><line x1="224" y1="140" x2="224" y2="184"/><line x1="248" y1="140" x2="248" y2="184"/>
+    <line x1="272" y1="140" x2="272" y2="184"/><line x1="320" y1="140" x2="320" y2="184"/><line x1="344" y1="140" x2="344" y2="184"/>
+    <line x1="368" y1="140" x2="368" y2="184"/>
+  </g>
+  <line class="bp" x1="296" y1="140" x2="296" y2="184" stroke-width="5" stroke-linecap="round"/>
+  <line x1="400" y1="140" x2="400" y2="184" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <!-- head -->
+  <line class="arrow" x1="425" y1="150" x2="465" y2="150" marker-end="url(#ah)"/>
+  <rect class="box" x="470" y="122" width="110" height="56" rx="6"/>
+  <text class="lbl" x="525" y="146" text-anchor="middle">Reward</text>
+  <text class="lbl" x="525" y="165" text-anchor="middle">head</text>
+  <line class="arrow" x1="580" y1="150" x2="652" y2="150" marker-end="url(#ah)"/>
+  <text class="sub" x="616" y="140" text-anchor="middle">score</text>
+  <!-- mix -->
+  <circle class="mix" cx="680" cy="150" r="24" fill="#fff" stroke-width="2"/>
+  <text class="lbl" x="680" y="155" text-anchor="middle">mix</text>
+  <line class="arrow" x1="704" y1="150" x2="740" y2="150" marker-end="url(#ah)"/>
+  <text class="lbl" x="748" y="146">Corrected</text>
+  <text class="lbl" x="748" y="165">reward</text>
+  <!-- (a) -->
+  <rect x="175" y="12" width="250" height="56" rx="6" fill="#eff6ff" class="ta" stroke-width="1.5"/>
+  <text class="lbl t-ta" x="191" y="36">(a) Edit the backbone</text>
+  <text class="sub" x="191" y="56">add a correctness task vector (LoRA)</text>
+  <line class="arrow ta" x1="300" y1="68" x2="300" y2="96" marker-end="url(#ahb)"/>
+  <!-- (b) -->
+  <path class="arrow bp" d="M296 200 L296 255 L430 255" marker-end="url(#aho)"/>
+  <rect x="434" y="228" width="214" height="54" rx="6" fill="#fff7ed" class="bp" stroke-width="1.5"/>
+  <text class="lbl t-bp" x="450" y="251">(b) Probe a middle layer</text>
+  <text class="sub" x="450" y="270">linear correctness probe</text>
+  <path class="arrow bp" d="M648 255 L680 255 L680 178" marker-end="url(#aho)"/>
+</svg>

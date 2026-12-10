@@ -1,0 +1,117 @@
+/* =====================================================================
+ * paper.css — styles specific to THIS paper's page.
+ * Shared template styles live in index.css / components.css; keep
+ * per-paper additions here so the template files stay untouched.
+ * ===================================================================== */
+
+/* Short section title + one-sentence claim underneath (readability over
+   long centered headlines). */
+.section-claim {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+  text-align: center;
+  max-width: 44rem;
+  margin: -0.75rem auto 1.25rem;
+}
+
+/* Math-heavy prose reads better left-aligned than justified. */
+.content.is-prose {
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.content.is-prose strong { color: var(--text-primary); }
+
+.subsection-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 2.5rem 0 0.4rem;
+}
+
+.subsection-lead {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* One- or two-sentence lead under a section claim */
+.claim-lead {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto 1.75rem;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.claim-lead strong { color: var(--text-primary); }
+
+/* Teaser question label: larger than the default small-caps label */
+.question-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.compare-tag { font-size: 0.8rem; }
+
+/* Disclosure under the teaser: a quiet text link, not another box */
+.more-details { margin-top: 0.75rem; }
+
+.more-details > summary {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  list-style: none;
+}
+
+.more-details > summary::-webkit-details-marker { display: none; }
+.more-details > summary::before { content: "▸ "; }
+.more-details[open] > summary::before { content: "▾ "; }
+.more-details > summary:hover { text-decoration: underline; }
+.more-details > summary:focus { outline: none; }
+.more-details > summary:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
+.more-details > .details-body { margin-top: 1rem; }
+
+/* Best-of-64 delta table */
+.bon-table td, .bon-table th { padding: 0.45rem 0.6rem; }
+.bon-table td { color: var(--text-primary); border-radius: 3px; }
+.bon-table .gap { width: 1rem; padding: 0; background: transparent !important; }
+.bon-table tr.bon-abs td { color: var(--text-light); }
+
+/* Diagram accents mapped to the method colours */
+.diagram .ta { stroke: var(--series-1); }
+.diagram .bp { stroke: var(--series-2); }
+.diagram .mix { stroke: var(--series-3); }
+.diagram .t-ta { fill: var(--series-1); }
+.diagram .t-bp { fill: #c2410c; } /* darker orange for text contrast */
+
+.footer-contact { margin-bottom: 0.75rem; }
+
+.method-note {
+  margin-top: 1.25rem;
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.method-note strong { color: var(--text-primary); }
+
+/* Abbreviation hint next to a method-card title, e.g. "TA = task arithmetic" */
+.card-abbr { font-size: 0.75rem; font-weight: 500; color: var(--text-light); margin-left: 0.25rem; }
+
+/* Paper figures with small text: keep a readable size on phones and scroll sideways instead */
+@media screen and (max-width: 640px) {
+  .wide-figure > img { min-width: 520px; }
+  .wide-figure.is-extra-wide > img { min-width: 760px; }
+}
