@@ -30,8 +30,11 @@
     const visible = new Map();
     const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { visible.set(e.target, e.isIntersecting); });
-      // Active = first section (in document order) that intersects the band.
-      const idx = sections.findIndex(function (s) { return visible.get(s); });
+      // Active = last section (in document order) that intersects the band, so a tie at
+      // a section boundary (e.g. right after a nav click lands exactly on the dividing
+      // line) resolves to the section being navigated to, not the one above it.
+      let idx = -1;
+      sections.forEach(function (s, i) { if (visible.get(s)) idx = i; });
       links.forEach(function (a, i) { a.classList.toggle('is-active', i === idx); });
       if (idx >= 0) {
         const a = links[idx];
