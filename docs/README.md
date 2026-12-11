@@ -21,7 +21,8 @@ later version, update `project-data.js` and the Best-of-64 table in `index.html`
 
 ## Before publishing
 - [x] Code link (`https://github.com/changhee16/when-style-overrides-correctness`)
-- [x] Paper / arXiv links (`https://arxiv.org/abs/2612.16238`)
+- [x] arXiv link (`https://arxiv.org/abs/2612.16238`)
+- [ ] Paper link (`href="#"` in the hero) — point at the official AAAI proceedings entry once accepted/published
 - [x] Page URL in `<head>` (canonical, og:url, og:image, twitter:image, JSON-LD) — matches the final repo name
 - [x] `static/images/social_preview.png` (1200×630; generated from the title/authors/venue + Figure 1)
 - [x] Changhee Cho's homepage link; optional: the other three authors' homepage links
