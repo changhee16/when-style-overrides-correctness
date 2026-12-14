@@ -567,6 +567,15 @@ def make_bench_pair_figure(rows_by_bench, out_path, height=3.1, width=11.4,
                  title={"rmbench": "RM-Bench (3×3 response pairs)",
                         "rb2": "RewardBench2 (best-of-4 items)"}[bench],
                  letter=letter, show_legend=False)
+        # Panel letter below the x-axis label -- the caption always refers to
+        # the two panels as (a)/(b), so show it even when the in-figure title
+        # is suppressed (titles="none"); skip it when the title above the
+        # panel already carries the same "(a)/(b)" prefix.
+        if tmode != "letter":
+            ax.annotate(f"({letter})", xy=(0.5, 0), xycoords="axes fraction",
+                        xytext=(0, -34), textcoords="offset points",
+                        ha="center", va="top", fontsize=FS["title"],
+                        fontweight="bold", color=INK, annotation_clip=False)
     # The legend is shared by both panels -- shown once, at the top of the figure
     fig.legend(handles=seg_handles(), ncol=4, frameon=False, fontsize=FS["legend"],
                loc="upper center", bbox_to_anchor=(0.5, 1.0), handlelength=1.1,
