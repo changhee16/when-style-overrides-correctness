@@ -88,7 +88,7 @@ SEG_LABELS = {"both": "Both fix", "ta_only": "TA only",
 MODEL_LABELS = {"fullhs3": "HelpSteer3", "fairx": "FsfairX",
                 "skywork_qwen": "Skywork-Qwen", "skywork_llama": "Skywork-Llama"}
 ALIASES = {"FullHS3": "fullhs3", "FairX": "fairx"}
-BENCH_LABEL = {"rmbench": "RM-Bench test80 pairs", "rb2": "RewardBench2 items"}
+BENCH_LABEL = {"rmbench": "RM-Bench held-out pairs", "rb2": "RewardBench2 items"}
 BENCH_XLABEL = {"rmbench": "RM-Bench gain over base RM (pp, domain macro)",
                 "rb2": "RewardBench2 gain over base RM (pp, subset macro)"}
 
